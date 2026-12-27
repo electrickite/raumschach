@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- Application shell. js/main.js fills <main> according to the address after "#". -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Raumschach</title>
+    <meta name="description" content="Three-dimensional chess for two players">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#0b2f6b">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icons/favicon-48.png" type="image/png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="css/app.css">
+    <script type="module" src="js/main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="#/">Raumschach</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="#/">Games <span id="turn-count" class="badge" role="img" hidden></span></a>
+        <a id="current-game" hidden><span>Current<span class="wide-only"> game</span></span></a>
+        <a href="#/new">New</a>
+        <a id="rules-link" href="#/rules">Rules</a>
+        <a href="#/settings">Settings</a>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">
+      <p class="page">Loading…</p>
+      <noscript><p class="page">Raumschach needs JavaScript to run.</p></noscript>
+    </main>
+    <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+  </body>
+</html>

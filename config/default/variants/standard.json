@@ -1,0 +1,83 @@
+{
+  "id": "standard",
+  "name": "Standard Rules",
+  "description": "The rules settled on by the Hamburg Raumschach club, published by Ferdinand Maack in 1919. There is no castling, no double first step for pawns and no capturing en passant.",
+  "board": { "files": 5, "ranks": 5, "levels": 5 },
+  "pieces": {
+    "K": {
+      "name": "King",
+      "description": "Moves one step in any direction: through a face, edge or corner of its cell.",
+      "royal": true,
+      "icon": "king",
+      "model": "king",
+      "moves": [{ "directions": ["face", "edge", "corner"], "range": 1 }]
+    },
+    "Q": {
+      "name": "Queen",
+      "description": "Moves any distance as a rook, bishop or unicorn.",
+      "icon": "queen",
+      "model": "queen",
+      "moves": [{ "directions": ["face", "edge", "corner"], "range": "unlimited" }]
+    },
+    "R": {
+      "name": "Rook",
+      "description": "Moves any distance along a file, rank or column, through the faces of the cells.",
+      "icon": "rook",
+      "model": "rook",
+      "moves": [{ "directions": ["face"], "range": "unlimited" }]
+    },
+    "B": {
+      "name": "Bishop",
+      "description": "Moves any distance diagonally within one plane, through the edges of the cells.",
+      "icon": "bishop",
+      "model": "bishop",
+      "moves": [{ "directions": ["edge"], "range": "unlimited" }]
+    },
+    "U": {
+      "name": "Unicorn",
+      "description": "Moves any distance along a three-dimensional diagonal, through the corners of the cells.",
+      "icon": "unicorn",
+      "model": "unicorn",
+      "moves": [{ "directions": ["corner"], "range": "unlimited" }]
+    },
+    "N": {
+      "name": "Knight",
+      "description": "Leaps two steps along one axis and one along another, passing over any pieces in between.",
+      "icon": "knight",
+      "model": "knight",
+      "moves": [{ "vectors": [[0, 1, 2]], "symmetric": true }]
+    },
+    "P": {
+      "name": "Pawn",
+      "description": "Moves one step forward, or one level towards the enemy's home level. Captures one step diagonally in those directions.",
+      "icon": "pawn",
+      "model": "pawn",
+      "moves": [
+        { "vectors": [[0, 1, 0], [0, 0, 1]], "mode": "move" },
+        { "vectors": [[1, 1, 0], [-1, 1, 0], [1, 0, 1], [-1, 0, 1], [0, 1, 1]], "mode": "capture" }
+      ],
+      "promotion": {
+        "to": ["Q", "R", "B", "N", "U"],
+        "zone": {
+          "white": { "levels": ["E"], "ranks": [5] },
+          "black": { "levels": ["A"], "ranks": [1] }
+        }
+      }
+    }
+  },
+  "setup": {
+    "E": ["rnknr", "ppppp", ".....", ".....", "....."],
+    "D": ["buqbu", "ppppp", ".....", ".....", "....."],
+    "C": [".....", ".....", ".....", ".....", "....."],
+    "B": [".....", ".....", ".....", "PPPPP", "BUQBU"],
+    "A": [".....", ".....", ".....", "PPPPP", "RNKNR"]
+  },
+  "rules": {
+    "repetitionClaim": 3,
+    "deadMaterial": [
+      "R", "B", "U", "N",
+      "RU", "BU", "UU", "UN",
+      "Rr", "Rb", "Ru", "Rn", "Bb", "Bu", "Bn", "Uu", "Un", "Nn"
+    ]
+  }
+}

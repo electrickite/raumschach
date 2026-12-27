@@ -1,0 +1,9 @@
+node_modules/
+data/*.sqlite
+*.log
+
+# Only the default configuration is part of the project. Everything else in config
+# belongs to this installation.
+config/*.json
+config/variants/*.json
+!config/default/
